@@ -1,0 +1,18 @@
+{
+  "name": "Food Frenzy 3D",
+  "short_name": "Food Frenzy",
+  "description": "A mobile-friendly food runner with burger, candy, ice cream and drink pickups.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#080810",
+  "theme_color": "#00ffff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

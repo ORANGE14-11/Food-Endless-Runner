@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Removed user-scalable=no for better accessibility -->
+  
+  <meta name="theme-color" content="#080810">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Food Frenzy 3D">
+  
+  <!-- Add apple touch icon for iOS home screen -->
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.svg">
+  
+  <title>Food Frenzy 3D - Burger Rush</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="ui-hud">
+    <div class="hud-block hud-left">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="scoreVal">0</span>
+    </div>
+
+    <div class="hud-popup" id="hudPopup">
+      <span class="hud-popup-text" id="popupText">Ready</span>
+    </div>
+
+    <div class="hud-block hud-right">
+      <div class="stat-row">
+        <span class="stat-label">SPEED</span>
+        <span class="stat-value" id="speedVal">0.22</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">COMBO</span>
+        <span class="stat-value" id="comboVal">x1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="touch-controls">
+    <button id="leftBtn" class="control-btn" aria-label="Move Left">◀</button>
+    <button id="jumpBtn" class="control-btn control-jump" aria-label="Jump">JUMP</button>
+    <button id="rightBtn" class="control-btn" aria-label="Move Right">▶</button>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="overlay">
+    <div class="menu-card">
+      <span class="menu-badge">BURGER RUN</span>
+      <h1>FOOD FRENZY 3D</h1>
+      <p class="subtitle">Slide, jump, and collect tasty treats</p>
+      <div class="menu-stats">
+        <div class="stat-pill">
+          <span class="stat-title">BEST</span>
+          <span class="stat-value"><span id="bestVal">0</span></span>
+        </div>
+      </div>
+      <div class="menu-actions">
+        <button id="startBtn" class="btn btn-primary">START FEAST</button>
+      </div>
+      <div class="menu-hint">Collect all food and drinks, but avoid the white ball</div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="overlay hidden">
+    <div class="gameover-card">
+      <div class="gameover-header">
+        <span class="glow-line"></span>
+        <h1>GAME OVER</h1>
+        <span class="glow-line"></span>
+      </div>
+      <p class="subtitle">Tap to restart and keep the feast going</p>
+      <div class="score-panel">
+        <div class="score-item">
+          <span class="score-label">FINAL</span>
+          <span class="score-value" id="finalScore">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">BEST</span>
+          <span class="score-value" id="finalBest">0</span>
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="restartBtn" class="btn btn-secondary">RUN AGAIN</button>
+        <button id="continueBtn" class="btn btn-continue">CONTINUE RUN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
